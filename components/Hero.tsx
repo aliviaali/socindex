@@ -63,7 +63,7 @@ export function Hero() {
             </div>
             <div className="text-[12px] leading-snug text-[#66758a] dark:text-white/50">
               <div className="text-[13px] tracking-[2px] text-brand">★★★★★</div>
-              {t("Trusted by 500+ media professionals")}
+              {t("Trusted by 250+ media professionals")}
               <br />
               {t("in Indonesia")}
             </div>
