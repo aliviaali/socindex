@@ -47,6 +47,30 @@ export async function POST(request: Request) {
   const { data, errors } = validateDemo(input);
   if (Object.keys(errors).length) return reply({ ok: false, errors }, 422);
 
+  // Captcha (Google reCAPTCHA v2): token WAJIB diverifikasi di server, bukan hanya di browser.
+  const secret =
+    process.env.RECAPTCHA_SECRET_KEY ||
+    (process.env.NODE_ENV !== "production" ? "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe" : undefined); // key uji Google, hanya development
+  if (!secret) return reply({ ok: false, error: "Demo service is not configured." }, 503);
+  const captchaToken = (input as { captchaToken?: unknown } | null)?.captchaToken;
+  if (typeof captchaToken !== "string" || !captchaToken || captchaToken.length > 4096) {
+    return reply({ ok: false, errors: { captcha: "Please complete the captcha." } }, 422);
+  }
+  try {
+    const form = new URLSearchParams({ secret, response: captchaToken });
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    if (ip) form.set("remoteip", ip);
+    const check = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST", body: form, cache: "no-store", signal: AbortSignal.timeout(8_000),
+    });
+    const verdict = (await check.json()) as { success?: boolean };
+    if (!check.ok || verdict.success !== true) {
+      return reply({ ok: false, errors: { captcha: "Captcha verification failed. Please try again." } }, 422);
+    }
+  } catch {
+    return reply({ ok: false, error: "Captcha service is temporarily unavailable." }, 502);
+  }
+
   const endpoint = process.env.DEMO_WEBHOOK_URL;
   const token = process.env.DEMO_WEBHOOK_TOKEN;
   if (!endpoint || !token) return reply({ ok: false, error: "Demo service is not configured." }, 503);
