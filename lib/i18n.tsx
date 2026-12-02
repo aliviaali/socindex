@@ -1,8 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
-export type Lang = "en" | "id";
+import { defaultLang, type Lang, LANG_COOKIE } from "@/lib/lang";
+export type { Lang };
+
 export const languages: { code: Lang; label: string; short: string }[] = [
   { code: "en", label: "English", short: "EN" },
   { code: "id", label: "Bahasa Indonesia", short: "ID" },
@@ -224,6 +227,19 @@ const id: Record<string, string> = {
   "Sentiment per platform over time": "Sentimen per platform dari waktu ke waktu", "Top accounts on every platform": "Akun teratas di setiap platform",
   "Open the original posts": "Buka unggahan aslinya", "Subscribe to Socindex": "Berlangganan Socindex", "Maybe later": "Nanti saja",
   "Already a subscriber?": "Sudah berlangganan?", "Sign in": "Masuk",
+  // Alt teks gambar
+  "Decorative teal wave sphere illustration": "Ilustrasi dekoratif bola gelombang hijau toska",
+  "Decorative 3D sphere illustration": "Ilustrasi dekoratif bola 3D",
+  "Decorative pink wave sphere illustration": "Ilustrasi dekoratif bola gelombang merah muda",
+  "Decorative golden circle illustration": "Ilustrasi dekoratif lingkaran emas",
+  "Socindex user": "Pengguna Socindex",
+  "Socindex AI hub monitoring X, Instagram, Facebook, Threads, YouTube, TikTok and LinkedIn": "Hub AI Socindex yang memantau X, Instagram, Facebook, Threads, YouTube, TikTok, dan LinkedIn",
+  "Socindex team in Jakarta reviewing analytics dashboard": "Tim Socindex di Jakarta sedang meninjau dasbor analitik",
+  "Astra International, Bank Indonesia, Pertamina, Telkom Indonesia, Komdigi": "Astra International, Bank Indonesia, Pertamina, Telkom Indonesia, Komdigi",
+  "Company logo:": "Logo perusahaan:",
+  "Photo of": "Foto",
+  "Socindex brand intelligence dashboard: mentions, engagement, sentiment, influencer insight and AI summary": "Dasbor intelijen merek Socindex: sebutan, interaksi, sentimen, wawasan influencer, dan ringkasan AI",
+  "Captcha is not configured.": "Captcha belum dikonfigurasi.",
 };
 
 // Some components still pass older copy as the translation key.
@@ -255,29 +271,32 @@ function translate(lang: Lang, key: string): string {
 }
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (s: string) => string };
-const LangCtx = createContext<Ctx>({ lang: "en", setLang: () => {}, t: (s) => s });
+const LangCtx = createContext<Ctx>({ lang: defaultLang, setLang: () => {}, t: (s) => s });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
-
-  // pulihkan pilihan bahasa pengunjung (jika ada)
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("socindex-lang");
-      if (saved === "en" || saved === "id") setLangState(saved);
-    } catch {}
-  }, []);
+/**
+ * Bahasa ditentukan oleh URL: /en/... atau /id/...  (segmen [lang] di app/[lang]).
+ * Mengganti bahasa = berpindah ke URL bahasa lain, jadi server langsung merender teks
+ * yang benar (bagus untuk SEO) dan link bisa dibagikan sesuai bahasanya.
+ */
+export function LanguageProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const setLang = (l: Lang) => {
-    setLangState(l);
-    try { localStorage.setItem("socindex-lang", l); } catch {}
-  };
-  const t = (s: string) => translate(lang, s);
+  const setLang = useCallback((next: Lang) => {
+    if (next === lang) return;
+    try {
+      document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    } catch {}
+    const rest = pathname.replace(/^\/(en|id)(?=\/|$)/, "");
+    // pertahankan #section agar posisi halaman tidak loncat ke atas
+    router.replace(`/${next}${rest}${window.location.hash}`, { scroll: false });
+  }, [lang, pathname, router]);
 
+  const t = (s: string) => translate(lang, s);
   return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>;
 }
 
