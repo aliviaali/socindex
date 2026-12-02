@@ -183,7 +183,7 @@ export const faqs = [
   },
   {
     q: "Where does Socindex collect data from?",
-    a: "Collecting netizen comments, trends, and activities on social media and collecting data from more than 500 print media, online media, and credible broadcast media.",
+    a: "Socindex captures real-time conversations, opinions, and trends from multiple digital platforms, including X, Threads, Instagram, Facebook, TikTok, YouTube, LinkedIn, Forums, Blogs, and Google Reviews.",
   },
   {
     q: "How much data can be pulled and how fast is the process?",
