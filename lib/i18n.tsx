@@ -140,8 +140,8 @@ const id: Record<string, string> = {
   "Frequently": "Pertanyaan", "asked questions": "yang sering diajukan",
   "What is Socindex?": "Apa itu Socindex?",
   "Where does Socindex collect data from?": "Dari mana Socindex mengumpulkan data?",
-  "Collecting netizen comments, trends, and activities on social media and collecting data from more than 500 print media, online media, and credible broadcast media.":
-    "Mengumpulkan komentar, tren, dan aktivitas warganet di media sosial serta data dari lebih dari 500 media cetak, media daring, dan media penyiaran terpercaya.",
+  "Socindex captures real-time conversations, opinions, and trends from multiple digital platforms, including X, Threads, Instagram, Facebook, TikTok, YouTube, LinkedIn, Forums, Blogs, and Google Reviews.":
+    "Socindex menangkap percakapan, opini, dan tren secara real-time dari berbagai platform digital, termasuk X, Threads, Instagram, Facebook, TikTok, YouTube, LinkedIn, Forum, Blog, dan Ulasan Google.",
   "How much data can be pulled and how fast is the process?": "Berapa banyak data yang bisa ditarik dan secepat apa prosesnya?",
   "Socindex provides an unlimited data stream capable of collecting more than 20,000 data points per day, with the process from data retrieval to digital report preparation being completed in 10 minutes, helping organizations accelerate their response to issues and prevent potential crises.":
     "Socindex menyediakan aliran data tanpa batas yang mampu mengumpulkan lebih dari 20.000 titik data per hari, dengan proses dari pengambilan data hingga penyusunan laporan digital selesai dalam 10 menit, membantu organisasi mempercepat respons terhadap isu dan mencegah potensi krisis.",
