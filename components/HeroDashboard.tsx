@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useLang } from "@/lib/i18n";
 
 /**
  * Seluruh mockup dashboard (kartu statistik, grafik, donut, Influencer Insight,
@@ -6,11 +9,13 @@ import Image from "next/image";
  * menampilkan GIF-nya saja, tanpa elemen tambahan di atasnya.
  */
 export function HeroDashboard() {
+  const { t } = useLang();
+  const alt = t("Socindex brand intelligence dashboard: mentions, engagement, sentiment, influencer insight and AI summary");
   return (
     <div className="relative w-full max-w-[701px] overflow-hidden rounded-[44px]" style={{ aspectRatio: "900 / 755" }}>
       <Image
         src="/motion/dashboard-light.gif"
-        alt="Socindex brand intelligence dashboard: mentions, engagement, sentiment, influencer insight and AI summary"
+        alt={alt}
         fill
         unoptimized
         priority
@@ -19,8 +24,7 @@ export function HeroDashboard() {
       />
       <Image
         src="/motion/dashboard-dark.gif"
-        alt=""
-        aria-hidden
+        alt={alt}
         fill
         unoptimized
         priority

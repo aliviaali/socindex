@@ -137,7 +137,7 @@ export function HowItWorks() {
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-0">
         <div className="mx-auto flex max-w-[640px] flex-col items-center text-center">
           <Pill>{t("How it works")}</Pill>
-          <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-navy-ink dark:text-white">{t("How Socindex Turns Data Into Decisions")}</h2>
+          <h1 className="mt-5 text-[clamp(1.9rem,3.4vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.02em] text-navy-ink dark:text-white">{t("How Socindex Turns Data Into Decisions")}</h1>
           <p className="mt-5 max-w-[400px] text-[18px] leading-[1.6] md:w-[680px] md:max-w-none [text-wrap:balance] text-[#7a8798] dark:text-white/55 font-normal">{t("Media data is collected, processed, and analyzed to help you discover the stories, trends, and connections behind the numbers.")}</p>
           <a href="#get-started" className="mt-6 inline-flex h-[34px] items-center rounded-full bg-[#D93A1E] px-6 text-[12px] font-semibold text-white transition hover:brightness-110">{t("Discuss With Us →")}</a>
         </div>
@@ -151,7 +151,7 @@ export function HowItWorks() {
             const text = (
               <div className={cn("lg:max-w-[300px]", textLeft ? "lg:ml-auto lg:text-right" : "lg:mr-auto")}>
                 <p className="text-[9px] tracking-widest text-brand">{t("STEP")} &nbsp;0{i + 1}</p>
-                <h3 className="mt-1 text-[22px] font-bold leading-tight text-navy-ink dark:text-white">{t(s.t)}</h3>
+                <h1 className="mt-1 text-[22px] font-bold leading-tight text-navy-ink dark:text-white">{t(s.t)}</h1>
                 <p className="mt-3 text-[16px] leading-[1.7] text-[#7a8798] dark:text-white/55">{t(s.d)}</p>
               </div>
             );

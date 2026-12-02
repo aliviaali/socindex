@@ -81,9 +81,9 @@ export function TryItOut() {
       <div className="flex flex-col gap-3">
         <div>
           <Pill>{t("Try It Out")}</Pill>
-          <h2 className="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] font-bold leading-[1.15] tracking-[-0.02em] text-navy-ink dark:text-white">
+          <h1 className="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] font-bold leading-[1.15] tracking-[-0.02em] text-navy-ink dark:text-white">
             {t("Turning Conversations Into Strategic Action")}
-          </h2>
+          </h1>
         </div>
         <GlassSelect
           ariaLabel={t("Select topic")}

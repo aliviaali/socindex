@@ -20,11 +20,11 @@ export function IssuePreview() {
     <div className="glass-wrap glass-panel relative rounded-[20px] p-5 sm:p-8 lg:p-10">
       {/* DATA DUMMY: lihat `issues` & `benefitSlides` di lib/content.ts. (apply api) nanti ganti dengan API dashboard. */}
       <Pill>{t("Analytics Features")}</Pill>
-      <h2 className="mt-5 text-[clamp(1.8rem,3.4vw,2.4rem)] font-bold leading-[1.15] tracking-[-0.02em] text-navy-ink dark:text-white">
+      <h1 className="mt-5 text-[clamp(1.8rem,3.4vw,2.4rem)] font-bold leading-[1.15] tracking-[-0.02em] text-navy-ink dark:text-white">
         {t("Identify the most important issues.")}
         <br />
         {t("Determine your next steps.")}
-      </h2>
+      </h1>
       <p className="mt-4 text-[18px] text-[#7a8798] dark:text-white/45 font-normal">
         {t("Find the most relevant conversations, understand the sentiment, and prioritize your team's response.")}
       </p>
@@ -34,7 +34,7 @@ export function IssuePreview() {
         <div className="glass rounded-[28px] p-6 sm:p-[22px]">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-[24px] font-bold text-navy-ink dark:text-white">{t("Top Issue Preview")}</h3>
+              <h1 className="text-[24px] font-bold text-navy-ink dark:text-white">{t("Top Issue Preview")}</h1>
               <p className="mt-1 text-[12px] text-[#7a8798] dark:text-white/45">{t("Dummy data • Top issues by conversation volume • Last 7 days")}</p>
             </div>
             <span className="rounded-full bg-[#FFEEE6] px-3 py-1.5 text-[10px] font-bold text-brand dark:bg-[#3A211F]">DATA</span>
@@ -74,7 +74,7 @@ export function IssuePreview() {
         {/* Benefit carousel */}
         <div key={slide} className="glass flex animate-fadeUp flex-col rounded-[28px] p-6">
           <span className="self-start rounded-full bg-[#FFEEE6] px-3 py-1.5 text-[9.5px] font-bold uppercase text-brand dark:bg-[#3A211F]">{t(s.tag)}</span>
-          <h3 className="mt-3 text-[23px] font-bold leading-[1.15] text-navy-ink dark:text-white">{t(s.title)}</h3>
+          <h1 className="mt-3 text-[23px] font-bold leading-[1.15] text-navy-ink dark:text-white">{t(s.title)}</h1>
           <p className="mt-2 text-[12.5px] leading-[1.5] text-[#7a8798] dark:text-white/45">{t(s.desc)}</p>
 
           <div className="mt-4 grid grid-cols-2 gap-3">

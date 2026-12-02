@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Recaptcha, RECAPTCHA_SITE_KEY, type RecaptchaHandle } from "@/components/Recaptcha";
 import { FaInstagram, FaThreads, FaTiktok } from "react-icons/fa6";
 import { LuCreditCard, LuHeadset, LuZap } from "react-icons/lu";
 import { GlassSelect } from "@/components/GlassSelect";
@@ -23,12 +24,16 @@ export function Cta() {
     "Please enter a valid email address.": "Masukkan alamat email yang valid.",
     "Please enter a valid phone number.": "Masukkan nomor telepon yang valid.",
     "Please select how you found us.": "Pilih bagaimana Anda mengenal kami.",
+    "Please complete the captcha.": "Mohon selesaikan captcha.",
+    "Captcha verification failed. Please try again.": "Verifikasi captcha gagal. Silakan coba lagi.",
   } as Record<string, string>)[message] ?? message : message;
   const sending = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
   const [submitError, setSubmitError] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
   const [source, setSource] = useState("");
+  const captcha = useRef<RecaptchaHandle>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   // pesan error per kolom: { name: "...", email: "..." } (disimpan dalam bahasa Inggris, diterjemahkan saat tampil)
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -44,7 +49,9 @@ export function Cta() {
     e.preventDefault();
     if (sending.current) return;
     const form = e.currentTarget;
-    const { data, errors: next } = validateDemo(Object.fromEntries(new FormData(form)));
+    const { data, errors } = validateDemo(Object.fromEntries(new FormData(form)));
+    const next: Record<string, string> = { ...errors };
+    if (!captchaToken) next.captcha = "Please complete the captcha.";
     setErrors(next);
     setSubmitError(false);
     setStatus("idle");
@@ -56,7 +63,7 @@ export function Cta() {
     sending.current = true;
     setStatus("submitting");
     try {
-      const payload = JSON.stringify(data);
+      const payload = JSON.stringify({ ...data, captchaToken });
       if (attempt.current?.payload !== payload) {
         attempt.current = { payload, key: crypto.randomUUID() };
       }
@@ -67,7 +74,11 @@ export function Cta() {
         signal: AbortSignal.timeout(15_000),
       });
       const result = await response.json();
-      if (!response.ok || result.ok !== true) throw new Error("Request not accepted");
+      if (!response.ok || result.ok !== true) {
+        // captcha ditolak server -> tampilkan di bawah widget, bukan error umum
+        if (result?.errors?.captcha) { setErrors({ captcha: result.errors.captcha }); setStatus("idle"); return; }
+        throw new Error("Request not accepted");
+      }
       form.reset();
       setSource("");
       setErrors({});
@@ -77,6 +88,7 @@ export function Cta() {
       setStatus("idle");
       setSubmitError(true);
     } finally {
+      captcha.current?.reset(); // token captcha hanya berlaku sekali
       sending.current = false;
     }
   }
@@ -103,7 +115,7 @@ export function Cta() {
         <span className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wide">
           <span className="h-1.5 w-1.5 rounded-full bg-white" /> {t("Get Started")}
         </span>
-        <h2 className="mt-9 text-[clamp(2.2rem,5vw,3.35rem)] font-bold leading-[1.1] tracking-[-0.02em]">{t("Ready to See the Bigger Picture?")}</h2>
+        <h1 className="mt-9 text-[clamp(2.2rem,5vw,3.35rem)] font-bold leading-[1.1] tracking-[-0.02em]">{t("Ready to See the Bigger Picture?")}</h1>
         <p className="mt-6 text-[15px] text-white/85 font-normal">{t("Request your custom demo today and experience the power of social media intelligence.")}</p>
 
         <form
@@ -135,6 +147,17 @@ export function Cta() {
             {err("source")}
           </div>
           <div className="sm:col-span-2"><label htmlFor="c-msg" className={label}>{t("Message")}</label><textarea id="c-msg" name="message" maxLength={demoLimits.message} rows={6} className={field + " h-auto py-4"} /></div>
+          <div className="sm:col-span-2">
+            <div id="c-captcha" tabIndex={-1} className="flex justify-center sm:justify-start">
+              <Recaptcha
+                ref={captcha}
+                lang={lang}
+                onToken={(tok) => { setCaptchaToken(tok); if (tok) clearError("captcha"); }}
+              />
+            </div>
+            {!RECAPTCHA_SITE_KEY && <p role="alert" className="mt-1.5 text-left text-[12.5px] font-semibold text-white">{text("Captcha is not configured.", "Captcha belum dikonfigurasi.")}</p>}
+            {err("captcha")}
+          </div>
           <button type="submit" className="h-[56px] rounded-2xl border border-white/20 bg-[#8F2419] text-[15px] font-semibold text-white shadow-lg transition hover:bg-[#751B12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white dark:border-white/70 dark:bg-white dark:text-[#8F2419] dark:hover:bg-orange-50 sm:col-span-2">{status === "submitting" ? text("Sending…", "Mengirim…") : t("Request Demo")}</button>
           </fieldset>
         </form>

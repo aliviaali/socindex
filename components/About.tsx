@@ -14,15 +14,14 @@ export function About() {
         <div className="mx-auto w-full max-w-[538px] overflow-hidden">
           <Image
             src="/images/about-light.png"
-            alt="Socindex team in Jakarta reviewing analytics dashboard"
+            alt={t("Socindex team in Jakarta reviewing analytics dashboard")}
             width={1080}
             height={930}
             className="h-auto w-full dark:hidden"
           />
           <Image
             src="/images/about-dark.png"
-            alt=""
-            aria-hidden
+            alt={t("Socindex team in Jakarta reviewing analytics dashboard")}
             width={1080}
             height={930}
             className="hidden h-auto w-full dark:block"
@@ -31,9 +30,9 @@ export function About() {
 
         <div>
           <Pill>{t("About Us")}</Pill>
-          <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-navy-ink dark:text-white">
+          <h1 className="mt-5 text-[clamp(1.9rem,3.4vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-navy-ink dark:text-white">
             {t("Building Smarter Social Media Intelligences")}
-          </h2>
+          </h1>
           <p className="mt-5 max-w-[540px] text-[18px] leading-[1.6] text-[#7a8798] dark:text-white/55 font-normal">
             {t("Socindex is a BIG DATA MONITORING tools. Designed to help organizations and businesses analyze social media data with advanced AI and machine learning technology.")}
           </p>

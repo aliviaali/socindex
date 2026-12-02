@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/ThemeProvider";
 import { LuCheck, LuChevronDown, LuGlobe, LuMenu, LuMoon, LuSun, LuX } from "react-icons/lu";
 import { Logo } from "@/components/ui";
 import { navLight } from "@/lib/content";

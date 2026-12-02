@@ -48,7 +48,7 @@ export function UnlockModal({ topic, onClose }: { topic: string; onClose: () => 
         </div>
 
         <p className="mt-6 text-[12px] uppercase tracking-wide text-[#B3281B] dark:text-[#FF7A66]">{t("Data Source · Locked")}</p>
-        <h3 id="unlock-title" className="mt-2 text-[26px] font-bold leading-tight text-[#1B2433] dark:text-white sm:text-[30px]">{t("Unlock the full data source Analysis")}</h3>
+        <h1 id="unlock-title" className="mt-2 text-[26px] font-bold leading-tight text-[#1B2433] dark:text-white sm:text-[30px]">{t("Unlock the full data source Analysis")}</h1>
         <p className="mt-3 text-[14.5px] leading-[1.6] text-[#5B667A] dark:text-white/60">
           {t("You are viewing the free overview. Subscribe to Socindex to open the deeper analysis for")} “{topic}”.
         </p>

@@ -21,9 +21,9 @@ export function Trusted() {
       <div className="relative mx-auto max-w-page px-4 sm:px-6 lg:px-0">
         <div className="text-center">
           <Pill>{tr("Trusted by leading organizations")}</Pill>
-          <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-navy-ink dark:text-white">
+          <h1 className="mt-5 text-[clamp(1.9rem,3.4vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-navy-ink dark:text-white">
             {tr("Trusted by Agency, Government & Company")}
-          </h2>
+          </h1>
             <p className="mx-auto mt-4 max-w-[760px] text-[15px] leading-relaxed text-[#7a8798] dark:text-white/45 font-normal lg:max-w-none lg:whitespace-nowrap lg:text-[18px]">
             {tr("More than 500 agencies and companies use Socindex to monitor and analyze social media.")}
           </p>
@@ -35,7 +35,7 @@ export function Trusted() {
   <div className="relative overflow-hidden rounded-[18px]">
     <Image
       src="/motion/Logo_Partners_transparent.webp"
-      alt="Astra International, Bank Indonesia, Pertamina, Telkom Indonesia, Komdigi"
+      alt={tr("Astra International, Bank Indonesia, Pertamina, Telkom Indonesia, Komdigi")}
       width={1134}
       height={102}
       unoptimized
@@ -44,8 +44,7 @@ export function Trusted() {
 
     <Image
       src="/motion/Logo_Partners_dark_transparent.webp"
-      alt=""
-      aria-hidden
+      alt={tr("Astra International, Bank Indonesia, Pertamina, Telkom Indonesia, Komdigi")}
       width={1134}
       height={102}
       unoptimized
@@ -57,7 +56,7 @@ export function Trusted() {
 
         <div className="relative mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[873fr_357fr]">
           {/* bola gelombang pink di belakang kartu testimoni (z-0), kartu kaca menimpanya */}
-          <Image src="/images/deco-wave-pink.png" alt="" aria-hidden width={500} height={500} className="pointer-events-none absolute -left-14 -top-3 z-0 hidden w-[130px] sm:block dark:opacity-80" />
+          <Image src="/images/deco-wave-pink.png" alt={tr("Decorative pink wave sphere illustration")} width={500} height={500} className="pointer-events-none absolute -left-14 -top-3 z-0 hidden w-[130px] sm:block dark:opacity-80" />
           <figure key={i} className="relative z-10 flex animate-fadeUp flex-col glass-clear rounded-[20px] p-7 sm:p-9 lg:min-h-[372px]">
             <span className="grid h-[53px] w-[53px] place-items-center rounded-full bg-[#FFEEE8] text-brand dark:bg-[#3A211F]"><LuQuote size={22} fill="currentColor" /></span>
             <blockquote className="my-5 text-justify text-[18px] font-semibold leading-[1.6] text-navy-ink dark:text-white">
@@ -65,7 +64,7 @@ export function Trusted() {
             </blockquote>
             <figcaption className="mt-auto flex items-center justify-between gap-4">
               <span className="inline-flex items-center gap-3 text-[13px] font-bold text-navy-ink dark:text-white">
-                <Image src={t.avatar} alt="" width={42} height={42} className="h-[42px] w-[42px] shrink-0 rounded-full bg-white object-cover" />
+                <Image src={t.avatar} alt={`${tr("Company logo:")} ${t.name}`} width={42} height={42} className="h-[42px] w-[42px] shrink-0 rounded-full bg-white object-cover" />
                 {t.name}
               </span>
               <div className="text-[15px] tracking-[2px] text-brand" aria-label={`${t.rating} out of 5 stars`}>{"★".repeat(t.rating)}</div>

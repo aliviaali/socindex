@@ -20,15 +20,15 @@ export function Faq() {
     <section id="faq" className="relative overflow-x-clip bg-alt py-16 lg:py-[76px]">
       <div className="relative mx-auto max-w-page px-4 sm:px-6 lg:px-0">
         {/* sengaja sama dengan desain: "Frequently" */}
-        <h2 className="text-[clamp(2.2rem,5vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.02em] text-black dark:text-white">
+        <h1 className="text-[clamp(2.2rem,5vw,3.4rem)] font-bold leading-[1.05] tracking-[-0.02em] text-black dark:text-white">
           {t("Frequently")}
           <br />
           {t("asked questions")}
-        </h2>
+        </h1>
 
         <div className="relative mt-10 lg:mt-12">
           {/* LAPIS 1 — bola teal di kanan, di belakang kaca */}
-          <Image src="/images/deco-wave-teal.png" alt="" aria-hidden width={600} height={600} className="pointer-events-none absolute -right-20 -top-14 z-0 w-[170px] sm:w-[210px]" />
+          <Image src="/images/deco-wave-teal.png" alt={t("Decorative teal wave sphere illustration")} width={600} height={600} className="pointer-events-none absolute -right-20 -top-14 z-0 w-[170px] sm:w-[210px]" />
           {/* LAPIS 2 — kotak kaca menimpa bola; LAPIS 3 — konten */}
           <div className="glass-wrap relative z-10 grid grid-cols-1 items-stretch gap-5 rounded-[20px] p-4 sm:p-6 lg:grid-cols-[1fr_335px] lg:gap-6">
           <div className="space-y-3">
@@ -37,7 +37,7 @@ export function Faq() {
               const id = `${base}-${i}`;
               return (
                 <div key={f.q} className="glass rounded-[14px] px-5 py-5">
-                  <h3>
+                  <h1>
                     <button
                       type="button"
                       aria-expanded={isOpen}
@@ -48,7 +48,7 @@ export function Faq() {
                       {t(f.q)}
                       {isOpen ? <LuMinus size={22} className="shrink-0 font-light" /> : <LuPlus size={22} className="shrink-0" />}
                     </button>
-                  </h3>
+                  </h1>
                   <div
                     id={id}
                     role="region"
@@ -65,7 +65,7 @@ export function Faq() {
             {/* logo WhatsApp (hijau resmi #25D366) */}
             <FaWhatsapp aria-hidden size={56} className="mt-4 text-[#25D366]" />
             <div className="mt-8 w-full lg:px-3">
-              <h3 className="max-w-[170px] text-[17px] font-bold leading-[1.35]">{t("Do you have more questions?")}</h3>
+              <h1 className="max-w-[170px] text-[17px] font-bold leading-[1.35]">{t("Do you have more questions?")}</h1>
               <p className="mt-6 text-justify text-[13.5px] leading-[1.55] text-ink/90">
                 {t("Let’s discuss how Socindex can help track your brand reputation. Contact us directly for a quick chat.")}
               </p>

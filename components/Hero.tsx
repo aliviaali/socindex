@@ -53,7 +53,7 @@ export function Hero() {
                 <Image
                   key={src}
                   src={src}
-                  alt=""
+                  alt={`${t("Socindex user")} ${i + 1}`}
                   width={36}
                   height={36}
                   className="h-9 w-9 rounded-full border-2 border-white object-cover shadow-sm"
@@ -73,8 +73,8 @@ export function Hero() {
         {/* kolom visual */}
         <div className="relative flex justify-center lg:justify-end lg:pr-0">
           {/* dekorasi dari file desain: bola gelombang pink (belakang dashboard) & lingkaran emas */}
-          <Image src="/images/deco-wave-pink.png" alt="" aria-hidden width={600} height={600} className="pointer-events-none absolute -top-[8%] right-[7%] w-[26%] max-w-[190px]" />
-          <Image src="/images/deco-gold.png" alt="" aria-hidden width={400} height={400} className="pointer-events-none absolute -bottom-[9%] left-[3%] w-[22%] max-w-[140px]" />
+          <Image src="/images/deco-wave-pink.png" alt={t("Decorative pink wave sphere illustration")} width={600} height={600} className="pointer-events-none absolute -top-[8%] right-[7%] w-[26%] max-w-[190px]" />
+          <Image src="/images/deco-gold.png" alt={t("Decorative golden circle illustration")} width={400} height={400} className="pointer-events-none absolute -bottom-[9%] left-[3%] w-[22%] max-w-[140px]" />
           <HeroDashboard />
         </div>
       </div>
